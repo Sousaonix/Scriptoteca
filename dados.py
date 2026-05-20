@@ -1,9 +1,27 @@
-# variáveis globais (listas, fila, pilha, tuplas)
+# estruturas de armazenamento utilizadas no sistema
 
-livros          = []  #lista: armazena todos os livros
-fila_pendente   = []  #fila (FIFO): livros pendentes
-pilha_lida      = []  #pilha (LIFO): livros lidos
-em_leitura      = []  #lista: livros em andamento
+# lista principal contendo todos os livros cadastrados
+livros = []
 
-prioridades = ("Baixa", "Média", "Alta")
-status = ('A Ler', 'Lendo', 'Lido')
+# fila responsável pelos livros que ainda estão pendentes de leitura (FIFO)
+fila_pendente = []
+
+# pilha que guarda os livros já concluídos (LIFO)
+historico_lidos = []
+
+# lista auxiliar para livros que estão sendo lidos no momento
+livros_em_andamento = []
+
+# níveis de prioridade disponíveis
+prioridades = (
+    "Baixa",
+    "Média",
+    "Alta"
+)
+
+# possíveis estados de leitura
+status = (
+    "A Ler",
+    "Lendo",
+    "Lido"
+)

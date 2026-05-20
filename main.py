@@ -1,40 +1,61 @@
-# ponto de entrada — menu e navegação
-from tarefas import cadastrar_livro, menu_consultas, atualizar_status, contar_por_status, ver_historico_lidos
+# arquivo principal — controle do sistema e menu de navegação
+
+from tarefas import (
+    adicionar_livro,
+    menu_pesquisa,
+    alterar_status,
+    quantidade_por_status,
+    ver_historico
+)
+
 from utils import titulo
 
-def mostrar_menu():
-    # Abre o menu principal com título e opções
-    titulo("PyShelf: Biblioteca Pessoal")
+
+def exibir_menu_principal():
+    # Mostra as opções principais disponíveis no sistema
+    titulo("Scriptoteca - Sistema de Biblioteca")
+
     print()
-    print("1. Cadastrar Livro")
-    print("2. Consultar Livro")
-    print("3. Atualizar Status")
-    print("4. Contar por Status") 
-    print("5. Histórico de Livros Lidos")
-    print("6. Sair")
+    print("1. Novo Livro")
+    print("2. Pesquisar Livro")
+    print("3. Alterar Status")
+    print("4. Resumo por Status")
+    print("5. Histórico de Leituras")
+    print("6. Encerrar Programa")
+
 
 while True:
-    # Loop principal do programa: exibe o menu, recebe a opção do usuário e chama a função correspondente
-    mostrar_menu()  # chama a função em vez de repetir os prints
 
-    opcao = input("Escolha uma opção: ")
-    if opcao == "1":
-        cadastrar_livro()
+    # Estrutura principal de execução do programa
+    exibir_menu_principal()
 
-    elif opcao == "2":
-        menu_consultas()
+    escolha_usuario = input("Digite uma opção: ")
 
-    elif opcao == "3":
-        atualizar_status()
+    if escolha_usuario == "1":
 
-    elif opcao == "4":
-        contar_por_status()
+        adicionar_livro()
 
-    elif opcao == "5":    
-        ver_historico_lidos()
+    elif escolha_usuario == "2":
 
-    elif opcao == "6":
-        print("Saindo do programa...")
+        menu_pesquisa()
+
+    elif escolha_usuario == "3":
+
+        alterar_status()
+
+    elif escolha_usuario == "4":
+
+        quantidade_por_status()
+
+    elif escolha_usuario == "5":
+
+        ver_historico()
+
+    elif escolha_usuario == "6":
+
+        print("Sistema finalizado com sucesso.")
         break
+
     else:
-        print("Opção inválida. Tente novamente.")
+
+        print("Opção inválida. Escolha novamente.")

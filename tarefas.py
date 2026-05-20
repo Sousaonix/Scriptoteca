@@ -1,281 +1,305 @@
-# regras de negócio (cadastrar, consultar, atualizar)
+# funções principais do sistema (cadastro, pesquisa e atualização)
 
-from dados import livros, prioridades, status, fila_pendente, pilha_lida
+from dados import livros, prioridades, status, fila_pendente, historico_lidos
 from utils import titulo
 
-def cadastrar_livro():
-    # Cadastro de um novo livro, com prioridade e status inicial "A Ler"
-    titulo("Cadastrar Livro")
 
-    nome_livro   = input("Título: ")
-    autor        = input("Autor: ")
-    ano          = input("Ano de Publicação: ")
-    genero       = input("Gênero: ")
+def adicionar_livro():
+    # Realiza o cadastro de um livro novo com status inicial "A Ler"
+    titulo("Novo Livro")
 
-    print(' - Prioridades: 1. Baixa | 2. Média | 3. Alta')
-    opcao = input("Prioridade: ")
+    titulo_livro = input("Digite o título: ")
+    nome_autor = input("Digite o autor: ")
+    ano_publicacao = input("Digite o ano de publicação: ")
+    categoria = input("Digite o gênero: ")
 
-    # Lê a prioridade da tupla pelo índice
-    if opcao == "1":
-        prioridade = prioridades[0]  # "Baixa"
-    elif opcao == "2":
-        prioridade = prioridades[1]  # "Média"
+    print("Escolha a prioridade:")
+    print("1 - Baixa")
+    print("2 - Média")
+    print("3 - Alta")
+
+    escolha = input("Opção: ")
+
+    if escolha == "1":
+        nivel_prioridade = prioridades[0]
+
+    elif escolha == "2":
+        nivel_prioridade = prioridades[1]
+
     else:
-        prioridade = prioridades[2]  # "Alta"
+        nivel_prioridade = prioridades[2]
 
-    # Cria o dicionário representando a livro
-    dict_livro = {
-        "id":              len(livros) + 1,
-        "nome_livro":      nome_livro,
-        "autor":           autor,
-        "ano":             ano,
-        "genero":          genero,
-        "prioridade":      prioridade,
-        "status":          status[0]  # sempre "A Ler"
+    novo_livro = {
+        "id": len(livros) + 1,
+        "nome_livro": titulo_livro,
+        "autor": nome_autor,
+        "ano": ano_publicacao,
+        "genero": categoria,
+        "prioridade": nivel_prioridade,
+        "status": status[0]
     }
 
-    livros.append(dict_livro)         # adiciona à lista principal
-    fila_pendente.append(dict_livro)  # adiciona à fila de pendentes (FIFO)
+    livros.append(novo_livro)
+    fila_pendente.append(novo_livro)
 
-    print("Livro cadastrado com sucesso!")
+    print("Livro registrado com sucesso!")
 
-def consultas():
-    # Menu de opções para escolher o atributo de consulta
-    print("1. Título") 
-    print("2. Autor") 
-    print("3. Gênero") 
-    print("4. Liste Todos")
-    print() 
 
-def menu_consultas():
-    # Menu de consultas: título, autor, gênero ou listar todos
-    titulo("Consultar por:")
-    consultas()
-    opcao_consulta = input("Escolha uma opção: ")
+def opcoes_consulta():
+    # Exibe as opções disponíveis para pesquisa
+    print("1. Buscar por título")
+    print("2. Buscar por autor")
+    print("3. Buscar por gênero")
+    print("4. Mostrar todos")
+    print()
 
-    if opcao_consulta == "1":
-        consulta_titulo()
 
-    elif opcao_consulta == "2":
-        consulta_autor()
+def menu_pesquisa():
+    # Menu responsável pelas consultas do sistema
+    titulo("Menu de Consultas")
 
-    elif opcao_consulta == "3":
-        consulta_genero()
+    opcoes_consulta()
 
-    elif opcao_consulta == "4":
-        consultar_livro()
+    escolha = input("Selecione uma opção: ")
+
+    if escolha == "1":
+        buscar_titulo()
+
+    elif escolha == "2":
+        buscar_autor()
+
+    elif escolha == "3":
+        buscar_genero()
+
+    elif escolha == "4":
+        listar_livros()
 
     else:
-        print("Opção inválida.")
+        print("Escolha inválida.")
 
-def consultar_livro():
-    # Consulta geral: lista todos os livros cadastrados, sem filtro
-    titulo("Consultar Livros")
-    
-    # Bloco de diagnóstico contra lista vazia
+
+def listar_livros():
+    # Mostra todos os livros cadastrados
+    titulo("Lista de Livros")
+
     if len(livros) == 0:
-        print("Nenhum livro foi cadastrado ainda.")
-        print("Cadastre um livro primeiro.")
-        print()  # linha em branco
-        return  # Interrompe a execução da função imediatamente
+        print("Ainda não existem livros cadastrados.")
+        print("Cadastre um livro para continuar.")
+        print()
+        return
 
-    for i, livro in enumerate(livros, start=1):
-        print(f'LIVRO: {i}')
+    for posicao, livro in enumerate(livros, start=1):
+
+        print(f"LIVRO {posicao}")
         print(f"ID: {livro['id']}")
         print(f"Título: {livro['nome_livro']}")
         print(f"Autor: {livro['autor']}")
-        print(f"Ano de Publicação: {livro['ano']}")
+        print(f"Ano: {livro['ano']}")
         print(f"Gênero: {livro['genero']}")
         print(f"Prioridade: {livro['prioridade']}")
         print(f"Status: {livro['status']}")
-        print()  # linha em branco entre livros
+        print()
 
-def consulta_titulo():
-    # Consulta por título: busca pelo nome do livro (ou parte dele) e exibe os resultados encontrados
-    titulo("Consultar por Título")
+
+def buscar_titulo():
+    # Pesquisa livros pelo título
+    titulo("Pesquisa por Título")
 
     if len(livros) == 0:
-        print("Nenhum livro foi cadastrado ainda.")
-        print("Cadastre um livro primeiro.")
-        print()  # linha em branco
-        return  # Interrompe a execução da função imediatamente
+        print("Nenhum livro encontrado no sistema.")
+        print()
+        return
 
-    atributo = input("Digite o título para buscar: ").lower()
+    pesquisa = input("Digite o título desejado: ").lower()
 
-    resultados = []
+    encontrados = []
+
     for livro in livros:
-        if atributo in livro["nome_livro"].lower():
-            resultados.append(livro)
+        if pesquisa in livro["nome_livro"].lower():
+            encontrados.append(livro)
 
-    if len(resultados) == 0:
-        print("Nenhum livro encontrado.")
+    if len(encontrados) == 0:
+        print("Nenhum resultado encontrado.")
         return
 
-    for i, livro in enumerate(resultados, start=1):
-        print(f'RESULTADO {i}')
+    for indice, livro in enumerate(encontrados, start=1):
+
+        print(f"RESULTADO {indice}")
         print(f"ID: {livro['id']}")
         print(f"Título: {livro['nome_livro']}")
         print(f"Autor: {livro['autor']}")
-        print(f"Ano de Publicação: {livro['ano']}")
+        print(f"Ano: {livro['ano']}")
         print(f"Gênero: {livro['genero']}")
         print(f"Prioridade: {livro['prioridade']}")
         print(f"Status: {livro['status']}")
-        print()  # linha em branco entre resultados
+        print()
 
-def consulta_autor():
-    # Consulta por autor: busca pelo nome do autor (ou parte dele) e exibe os resultados encontrados
-    titulo("Consultar por Autor")
+
+def buscar_autor():
+    # Pesquisa livros utilizando o nome do autor
+    titulo("Pesquisa por Autor")
 
     if len(livros) == 0:
-        print("Nenhum livro foi cadastrado ainda.")
-        print("Cadastre um livro primeiro.")
-        print()  # linha em branco
-        return  # Interrompe a execução da função imediatamente
+        print("Nenhum livro cadastrado.")
+        print()
+        return
 
-    atributo = input("Digite o autor para buscar: ").lower()
+    pesquisa = input("Digite o nome do autor: ").lower()
 
-    resultados = []
+    encontrados = []
+
     for livro in livros:
-        if atributo in livro["autor"].lower():
-            resultados.append(livro)
+        if pesquisa in livro["autor"].lower():
+            encontrados.append(livro)
 
-    if len(resultados) == 0:
-        print("Nenhum livro encontrado.")
+    if len(encontrados) == 0:
+        print("Nenhum resultado encontrado.")
         return
 
-    for i, livro in enumerate(resultados, start=1):
-        print(f'RESULTADO {i}')
+    for indice, livro in enumerate(encontrados, start=1):
+
+        print(f"RESULTADO {indice}")
         print(f"ID: {livro['id']}")
         print(f"Título: {livro['nome_livro']}")
         print(f"Autor: {livro['autor']}")
-        print(f"Ano de Publicação: {livro['ano']}")
+        print(f"Ano: {livro['ano']}")
         print(f"Gênero: {livro['genero']}")
         print(f"Prioridade: {livro['prioridade']}")
         print(f"Status: {livro['status']}")
-        print()  # linha em branco entre resultados
+        print()
 
-def consulta_genero():
-    # Consulta por gênero: busca pelo nome do gênero (ou parte dele) e exibe os resultados encontrados
-    titulo("Consultar por Gênero")
+
+def buscar_genero():
+    # Pesquisa livros conforme o gênero informado
+    titulo("Pesquisa por Gênero")
 
     if len(livros) == 0:
-        print("Nenhum livro foi cadastrado ainda.")
-        print("Cadastre um livro primeiro.")
-        print()  # linha em branco
-        return  # Interrompe a execução da função imediatamente
+        print("Nenhum livro disponível.")
+        print()
+        return
 
-    atributo = input("Digite o gênero para buscar: ").lower()
+    pesquisa = input("Digite o gênero desejado: ").lower()
 
-    resultados = []
+    encontrados = []
+
     for livro in livros:
-        if atributo in livro["genero"].lower():
-            resultados.append(livro)
+        if pesquisa in livro["genero"].lower():
+            encontrados.append(livro)
 
-    if len(resultados) == 0:
-        print("Nenhum livro encontrado.")
+    if len(encontrados) == 0:
+        print("Nenhum livro localizado.")
         return
 
-    for i, livro in enumerate(resultados, start=1):
-        print(f'RESULTADO {i}')
+    for indice, livro in enumerate(encontrados, start=1):
+
+        print(f"RESULTADO {indice}")
         print(f"ID: {livro['id']}")
         print(f"Título: {livro['nome_livro']}")
         print(f"Autor: {livro['autor']}")
-        print(f"Ano de Publicação: {livro['ano']}")
+        print(f"Ano: {livro['ano']}")
         print(f"Gênero: {livro['genero']}")
         print(f"Prioridade: {livro['prioridade']}")
         print(f"Status: {livro['status']}")
-        print()  # linha em branco entre resultados
+        print()
 
-def atualizar_status():
-    # Atualiza o status de um livro específico, escolhendo entre "A Ler", "Lendo" ou "Lido"
-    if len(livros) == 0:
-        titulo("Atualizar Status")
-        print("Nenhum livro foi cadastrado ainda.")
-        print("Cadastre um livro primeiro.")
-        print()  # linha em branco
-        return  # Interrompe a execução da função imediatamente
-    else:
-        print("\n--- Atualizar Status ---")
-        consultar_livro()
 
-    # Guarda 1: lista vazia — nada a atualizar
+def alterar_status():
+    # Permite modificar o status atual do livro
+    titulo("Alterar Status")
+
     if len(livros) == 0:
+        print("Nenhum livro cadastrado.")
+        print()
         return
 
-    # Guarda 2: usuário pode digitar texto em vez de número
+    listar_livros()
+
     try:
-        id_livro = int(input("Digite o ID do livro: "))
+        codigo = int(input("Informe o ID do livro: "))
+
     except ValueError:
-        print("Digite um número válido.")
+        print("Digite apenas números.")
         return
 
     for livro in livros:
-        if livro["id"] == id_livro:
-            print("\nEscolha o novo status:")
+
+        if livro["id"] == codigo:
+
+            print("\nSelecione o novo status:")
             print("1 - A Ler")
             print("2 - Lendo")
             print("3 - Lido")
-            opcao = input("Opção: ")
 
-            if opcao == "1":
+            escolha = input("Escolha: ")
+
+            if escolha == "1":
+
                 livro["status"] = status[0]
-                if livro not in fila_pendente:
-                    fila_pendente.append(livro)   # volta para a fila A Ler
-            elif opcao == "2":
-                livro["status"] = status[1]
-            elif opcao == "3":
-                livro["status"] = status[2]
-                pilha_lida.append(livro)   # empilha!
-                if livro in fila_pendente:
-                    fila_pendente.remove(livro)  # sai da fila
 
-            print("Status atualizado com sucesso!")
+                if livro not in fila_pendente:
+                    fila_pendente.append(livro)
+
+            elif escolha == "2":
+
+                livro["status"] = status[1]
+
+            elif escolha == "3":
+
+                livro["status"] = status[2]
+
+                historico_lidos.append(livro)
+
+                if livro in fila_pendente:
+                    fila_pendente.remove(livro)
+
+            print("Status atualizado!")
             return
 
-    print("Livro não encontrado.")
+    print("Livro não localizado.")
 
-def contar_por_status():
-    # Conta quantos livros estão em cada status: "A Ler", "Lendo" e "Lido"
-    titulo("Total de Livros por Status")
 
-    a_ler = 0
-    lendo = 0
-    lido = 0
+def quantidade_por_status():
+    # Mostra a quantidade de livros em cada categoria de status
+    titulo("Resumo de Status")
+
+    total_a_ler = 0
+    total_lendo = 0
+    total_lidos = 0
 
     for livro in livros:
 
         if livro["status"] == "A Ler":
-            a_ler += 1
+            total_a_ler += 1
 
         elif livro["status"] == "Lendo":
-            lendo += 1
-        
+            total_lendo += 1
+
         elif livro["status"] == "Lido":
-            lido += 1
+            total_lidos += 1
 
     print()
-    print(f"Livros A Ler: {a_ler}")
-    print(f"Livros Lendo: {lendo}")    
-    print(f"Livros Lidos: {lido}")
+    print(f"A Ler: {total_a_ler}")
+    print(f"Lendo: {total_lendo}")
+    print(f"Lidos: {total_lidos}")
     print()
 
-def ver_historico_lidos():
-    # Exibe o histórico dos livros lidos, do mais recente para o mais antigo (comportamento LIFO)
-    titulo("Histórico de Livros Lidos")
-    if len(pilha_lida) == 0:
-        print("Nenhum livro lido.")
-        print("Cadastre um livro e marque-o como lido.")
-        print()  # linha em branco
+
+def ver_historico():
+    # Exibe os livros concluídos do mais recente para o mais antigo
+    titulo("Histórico de Leitura")
+
+    if len(historico_lidos) == 0:
+        print("Nenhum livro finalizado.")
+        print()
         return
 
-    # reversed() percorre do TOPO para a BASE
-    # = mais recente primeiro (comportamento LIFO)
-    for i, livro in enumerate(reversed(pilha_lida), start=1):
-        print(f'LIVRO CONCLUÍDO: {i}')
+    for indice, livro in enumerate(reversed(historico_lidos), start=1):
+
+        print(f"LIVRO FINALIZADO {indice}")
         print(f"ID: {livro['id']}")
         print(f"Título: {livro['nome_livro']}")
         print(f"Autor: {livro['autor']}")
-        print(f"Ano de Publicação: {livro['ano']}")
+        print(f"Ano: {livro['ano']}")
         print(f"Gênero: {livro['genero']}")
         print(f"Prioridade: {livro['prioridade']}")
         print()

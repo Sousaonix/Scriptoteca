@@ -1,164 +1,194 @@
-# PyShelf: Biblioteca Pessoal
-O PyShelf é um sistema de biblioteca pessoal desenvolvido em Python, criado para cadastrar, organizar e acompanhar livros de acordo com diferentes status de leitura.
 
-integrantes: Dennis Alex de Oliveira, Eric Alexander Felix Santos 
+# Scriptoteca: Sistema de Biblioteca Pessoal
 
-Período Diurno
+A Scriptoteca é um sistema de gerenciamento de livros desenvolvido em Python com o objetivo de auxiliar no cadastro, organização e acompanhamento de leituras pessoais. O projeto utiliza estruturas de dados estudadas em sala, como listas, filas, pilhas, dicionários e tuplas.
 
-# Explicação Conceitual
+Integrantes:
+- Nayra Costa Sousa
+- Andrey Henrique dos Santos Oliveira
+- Felipe Ryan Ribeiro Oliveira
+
+Período: Diurno
+
+
+# Conceitos Utilizados no Projeto
 
 ## Fila — FIFO (First In, First Out)
 
-A estrutura de fila segue o princípio “o primeiro que entra é o primeiro que sai”. Seu funcionamento pode ser comparado a uma fila de atendimento, onde o primeiro elemento inserido será o primeiro removido.
+A fila segue o conceito “primeiro a entrar, primeiro a sair”. Isso significa que o primeiro elemento inserido será também o primeiro removido.
 
-No Python, utilizamos listas para implementar filas com os métodos .append() para adicionar itens ao final e .pop(0) para remover o primeiro elemento.
+No Python, a fila pode ser simulada utilizando listas com os métodos `.append()` e `.pop(0)`.
 
-Dentro do projeto, a fila é responsável por armazenar os livros cadastrados, mantendo a ordem em que foram adicionados.
+No sistema, a fila é usada para controlar os livros que ainda estão pendentes de leitura, respeitando a ordem em que foram cadastrados.
 
-### Exemplo de uso em código
+### Exemplo no código
 
-```
-fila_pendente.append(dict_livro)  # Adiciona ao final da fila
-fila_pendente.pop(0) # Remove o primeiro item
-```
+```python
+fila_pendente.append(novo_livro)  # adiciona item no final da fila
+fila_pendente.pop(0)              # remove o primeiro item
+````
+
+---
 
 ## Pilha — LIFO (Last In, First Out)
 
-A pilha funciona de forma inversa à fila: o último elemento inserido é o primeiro a ser retirado. Um exemplo simples é uma pilha de pratos.
+A pilha funciona no modelo “último a entrar, primeiro a sair”. O elemento mais recente inserido será o primeiro acessado.
 
-Em Python, utilizamos .append() para inserir elementos no topo da pilha e .pop() ou reversed() para acessar os itens na ordem inversa.
+Em Python, isso pode ser implementado com listas utilizando `.append()` para inserir elementos e `.pop()` ou `reversed()` para acessar os itens na ordem inversa.
 
-No sistema, a pilha é utilizada para registrar o histórico de livros lidos, mostrando primeiro os livros adicionados mais recentemente.
+Dentro do projeto, a pilha é utilizada para armazenar o histórico de livros concluídos.
 
-### Exemplo de uso em código
+### Exemplo no código
 
+```python
+historico_lidos.append(livro)
+
+for livro in reversed(historico_lidos):
+    print(livro)
 ```
-pilha_lida.append(livro) # Adiciona no topo da pilha
-for livro in reversed(pilha_lida): # Exibe do mais recente para o mais antigo (LIFO)
-```
 
-## Dicionário
+---
 
-Cada livro é armazenado em formato de dicionário Python, permitindo organizar as informações em pares de chave e valor.
+## Dicionários
 
-Essa estrutura facilita o acesso aos dados do livro pelo nome de cada atributo, tornando o código mais organizado e legível.
+Cada livro cadastrado é armazenado em um dicionário, permitindo organizar as informações em formato de chave e valor.
 
-### Exemplo de uso em código
+Essa estrutura facilita o acesso aos dados e deixa o código mais organizado.
 
-```
+### Exemplo
+
+```python
 livro = {
-    'ID:' '1',
-    'Título:' 'Jantar Secreto',
-    'Autor:' 'Raphael Montes',
-    'Ano de Publicação:' '2016',
-    'Gênero:' 'Suspense',
-    'status': 'A Ler',
-    'Prioridade:' 'Alta'
+    "id": 1,
+    "nome_livro": "Coraline",
+    "autor": "Neil gaiman",
+    "ano": "2002",
+    "genero": "Terror infantojuvenil","Fantasia Sombria"
+    "status": " Lendo",
+    "prioridade": "média"
 }
-# guarda todos os atributos do livro
 ```
 
-## Lista e Tupla
+---
 
-A lista principal do sistema é utilizada para armazenar todos os livros cadastrados. Por ser mutável, ela permite adicionar e remover elementos durante a execução do programa.
+## Listas e Tuplas
 
-Já as tuplas armazenam informações fixas, como categorias de status e níveis de prioridade. Como são imutáveis, ajudam a evitar alterações acidentais nesses valores.
+As listas são utilizadas para armazenar dados que podem sofrer alterações durante a execução do sistema, como os livros cadastrados.
 
-```
-Listas:
+As tuplas armazenam informações fixas, como os tipos de status e prioridades disponíveis no sistema.
 
+### Exemplo
+
+```python
+# listas
 livros = []
-em_leitura = []
+fila_pendente = []
 
-Tuplas:
-
-status = ('A Ler', 'Lendo', 'Lido')
-prioridades = ('Baixa', 'Média', 'Alta')
+# tuplas
+status = ("A Ler", "Lendo", "Lido")
+prioridades = ("Baixa", "Média", "Alta")
 ```
 
+---
 
-## Modularização
+## Organização do Projeto
 
-O sistema foi organizado em diferentes arquivos .py, separando responsabilidades para facilitar a manutenção e a leitura do código.
-```
+O sistema foi dividido em diferentes arquivos para melhorar a organização do código e facilitar futuras manutenções.
+
+```text
 dados.py
-→ Armazena listas, filas, pilhas e constantes do sistema
+→ responsável pelas estruturas de dados do sistema
 
 tarefas.py
-→ Contém as funções principais do projeto, como cadastrar e atualizar livros
+→ contém as funcionalidades principais
 
 utils.py
-→ Funções auxiliares, validações e elementos visuais do terminal
+→ funções auxiliares e elementos visuais
 
 main.py
-→ Arquivo principal responsável pelo menu e execução do sistema
+→ arquivo principal de execução do programa
 ```
 
-# Como Executar o Projeto
+---
 
-Para executar o sistema PyShelf, é necessário ter o Python instalado no computador.
+# Como Executar o Sistema
 
-Requisitos
+Para executar o projeto, é necessário possuir o Python instalado no computador.
 
-Python 3.10 ou superior
-Nenhuma biblioteca externa é necessária
+## Requisitos
 
-Executando o projeto
+* Python 3.10 ou superior
+* Não é necessário instalar bibliotecas externas
 
-Baixe ou clone os arquivos do projeto
-Abra o terminal na pasta do projeto
-Execute o seguinte comando:
+## Execução
 
+1. Baixe os arquivos do projeto
+2. Abra o terminal na pasta do sistema
+3. Execute o comando:
+
+```bash
 python main.py
-
-Após a execução, o menu principal do sistema será exibido no terminal.
-
-# Funcionalidades Implementadas
-
-O sistema possui funcionalidades para gerenciamento e organização de livros pessoais, utilizando estruturas de dados estudadas em sala.
-
-### Funcionalidades principais:
-```
-Cadastro de livros contendo:
-Título
-Autor
-Ano de publicação
-Gênero
-Prioridade
-
-Listagem completa dos livros cadastrados com seus respectivos status
-
-Implementação de fila FIFO para livros “A Ler”, onde os livros mais antigos possuem prioridade
-
-Implementação de pilha LIFO para livros concluídos, exibindo primeiro os livros lidos mais recentemente
-
-Atualização de status dos livros:
-
-A Ler
-Lendo
-Concluído
-
-Busca de livros por:
-
-Título
-Autor
 ```
 
-### Funcionalidades bônus
-```
-Filtragem de livros por gênero
+Após isso, o menu principal será exibido no terminal.
 
-Contagem total de livros de acordo com o status:
+---
 
-A Ler
-Lendo
-Concluído
-```
+# Funcionalidades do Sistema
 
-# Dificuldades e Aprendizados
+## Funcionalidades principais
 
-Durante o desenvolvimento do projeto, uma das maiores dificuldades encontradas pelo grupo foi a implementação da busca de livros por título ou autor. Foi necessário trabalhar com percorrimento de listas e comparação de strings para localizar corretamente os livros cadastrados no sistema.
+* Cadastro de livros com:
 
-Além disso, organizar as estruturas de dados para que funcionassem em conjunto também exigiu bastante atenção, principalmente no uso correto da fila e da pilha. O projeto ajudou a reforçar os conceitos estudados em sala, como listas, dicionários, filas, pilhas e modularização em Python.
+  * título
+  * autor
+  * ano de publicação
+  * gênero
+  * prioridade
 
-Ao longo do desenvolvimento, o grupo também aprendeu mais sobre organização de código, separação de responsabilidades entre arquivos e construção de menus interativos no terminal. A experiência contribuiu para melhorar a lógica de programação e a compreensão prática das estruturas de dados aplicadas em um sistema funcional.
+* Exibição completa dos livros cadastrados
+
+* Atualização de status dos livros:
+
+  * A Ler
+  * Lendo
+  * Lido
+
+* Busca de livros por:
+
+  * título
+  * autor
+
+* Implementação de fila FIFO para livros pendentes
+
+* Implementação de pilha LIFO para histórico de livros concluídos
+
+---
+
+## Funcionalidades extras
+
+* Pesquisa de livros por gênero
+
+* Quantidade de livros por status:
+
+  * A Ler
+  * Lendo
+  * Lido
+
+---
+
+# Experiência e Aprendizados
+
+Durante o desenvolvimento do projeto, o grupo encontrou desafios principalmente na implementação das pesquisas de livros, já que foi necessário percorrer listas e comparar textos digitados pelo usuário.
+
+Outro ponto importante foi organizar corretamente as estruturas de dados utilizadas, garantindo que fila e pilha funcionassem conforme os conceitos estudados.
+
+Além disso, o projeto contribuiu para o aprendizado sobre:
+
+* modularização em Python
+* organização de funções
+* construção de menus interativos
+* manipulação de listas e dicionários
+* aplicação prática de estruturas de dados
+
+A experiência ajudou a fortalecer a lógica de programação e mostrou como os conceitos teóricos podem ser aplicados na criação de um sistema funcional.
