@@ -1,4 +1,5 @@
 
+
 # Scriptoteca: Sistema de Biblioteca Pessoal
 
 A Scriptoteca é um sistema de gerenciamento de livros desenvolvido em Python com o objetivo de auxiliar no cadastro, organização e acompanhamento de leituras pessoais. O projeto utiliza estruturas de dados estudadas em sala, como listas, filas, pilhas, dicionários e tuplas.
@@ -192,3 +193,7 @@ Além disso, o projeto contribuiu para o aprendizado sobre:
 * aplicação prática de estruturas de dados
 
 A experiência ajudou a fortalecer a lógica de programação e mostrou como os conceitos teóricos podem ser aplicados na criação de um sistema funcional.
+
+# Scriptoteca
+Projeto de Biblioteca pessoal desenvolvida pelo Python, onde você pode armazenar ou listar livros
+ cb1b8cd6c39bb02b77a859d98ccc959f0d77025e
